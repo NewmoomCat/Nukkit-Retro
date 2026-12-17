@@ -29,9 +29,10 @@ import java.util.stream.Collectors;
  */
 public class Nukkit {
 
+    public final static String NUKKIT = "Sunday";
     public final static String VERSION = "1.0dev";
     public final static String API_VERSION = "1.0.0";
-    public final static String CODENAME = "Retro";
+    public final static String CODENAME = "Alagoas";
     @Deprecated
     public final static String MINECRAFT_VERSION = ProtocolInfo.MINECRAFT_VERSION;
     @Deprecated

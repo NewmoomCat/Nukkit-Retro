@@ -45,7 +45,9 @@ public interface ProtocolInfo {
     @ApiStatus.AvailableSince("1.0.0.0")
     int v1_0_0_0 = 92;
     @ApiStatus.AvailableSince("1.0.0")
-    int v1_0_0 = 100; // v1.0.0, v1.0.1, v1.0.2, v1.0.3 share protocol 100
+    int v1_0_0 = 100; // v1.0.0, v1.0.1, v1.0.2 share protocol 100
+    @ApiStatus.AvailableSince("1.0.3")
+    int v1_0_3 = 103;
     @ApiStatus.AvailableSince("1.0.4")
     int v1_0_4 = 102;
     @ApiStatus.AvailableSince("1.0.5")
@@ -72,7 +74,7 @@ public interface ProtocolInfo {
     int CURRENT_PROTOCOL = v1_1_3;
 
     List<Integer> SUPPORTED_PROTOCOLS = Collections.unmodifiableList(Arrays.asList(
-            v0_12_0,
+            /*v0_12_0,
             v0_12_1,
             v0_13_0,
             v0_13_1,
@@ -85,9 +87,10 @@ public interface ProtocolInfo {
             v0_15_4,
             v0_15_9,
             v0_15_10,
-            v0_16_0,
+            v0_16_0,*/
             v1_0_0_0,
             v1_0_0,
+            v1_0_3,
             v1_0_4,
             v1_0_5,
             v1_0_6,
@@ -127,8 +130,10 @@ public interface ProtocolInfo {
                 return v0_16_0;
             case v1_0_0_0:
                 return v1_0_0_0;
-            case v1_0_0: // v1.0.0, v1.0.1, v1.0.2, v1.0.3 share protocol 100
+            case v1_0_0: // v1.0.0, v1.0.1, v1.0.2 share protocol 100
                 return v1_0_0;
+            case v1_0_3:
+                return v1_0_3;
             case v1_0_4:
                 return v1_0_4;
             case v1_0_5:
@@ -330,7 +335,9 @@ public interface ProtocolInfo {
             case v1_0_0_0:
                 return "1.0.0.0";
             case v1_0_0:
-                return "1.0.2"; // v1.0.0, v1.0.1, v1.0.2, v1.0.3 share protocol 100
+                return "1.0.2"; // v1.0.0, v1.0.1, v1.0.2 share protocol 100
+            case v1_0_3:
+                return "1.0.3";
             case v1_0_4:
                 return "1.0.4";
             case v1_0_5:
@@ -376,6 +383,7 @@ public interface ProtocolInfo {
             v0_16_0,
             v1_0_0_0,
             v1_0_0,
+            v1_0_3,
             v1_0_4,
             v1_0_5,
             v1_0_6,

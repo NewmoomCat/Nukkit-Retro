@@ -13,7 +13,8 @@ nukkit-loader/build/*
 .mtj.tmp/
 
 # Package Files #
-#*.jar
+!lib/leveldb.jar
+*.jar
 *.war
 *.ear
 
@@ -35,7 +36,8 @@ hs_err_pid*
 # Generated files
 banned-ips.json
 banned-players.json
-nukkit.yml
+/nukkit.yml
+/recipes.json
 ops.txt
 server.log
 server.properties

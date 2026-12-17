@@ -1,13 +1,35 @@
 package cn.nukkit.block;
 
+import cn.nukkit.blockentity.BlockEntity;
+import cn.nukkit.blockentity.BlockEntityBed;
 import cn.nukkit.item.Item;
 import cn.nukkit.item.ItemTool;
 import cn.nukkit.network.protocol.ProtocolInfo;
+import cn.nukkit.utils.DyeColor;
 
 /**
  * Created by CreeperFace on 2.6.2017.
  */
 public class BlockConcrete extends BlockSolid {
+
+    private static final String[] CONCRETE_NAMES = {
+        "White Concrete",       // 0
+        "Orange Concrete",      // 1
+        "Magenta Concrete",     // 2
+        "Light Blue Concrete",  // 3
+        "Yellow Concrete",      // 4
+        "Lime Concrete",        // 5
+        "Pink Concrete",        // 6
+        "Gray Concrete",        // 7
+        "Silver Concrete",      // 8
+        "Cyan Concrete",        // 9
+        "Purple Concrete",      // 10
+        "Blue Concrete",        // 11
+        "Brown Concrete",       // 12
+        "Green Concrete",       // 13
+        "Red Concrete",         // 14
+        "Black Concrete"        // 15
+    };
 
     public BlockConcrete() {
         this(0);
@@ -34,7 +56,7 @@ public class BlockConcrete extends BlockSolid {
 
     @Override
     public String getName() {
-        return "Concrete";
+        return CONCRETE_NAMES[this.meta & 0x0f];
     }
 
     @Override
@@ -51,4 +73,5 @@ public class BlockConcrete extends BlockSolid {
     public boolean isSupportedOn(int protocolId) {
         return protocolId >= ProtocolInfo.v1_1_0;
     }
+
 }

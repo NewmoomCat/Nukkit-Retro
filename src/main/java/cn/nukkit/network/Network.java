@@ -900,7 +900,7 @@ public class Network {
             case ProtocolInfo.v1_0_0_0:
                 this.packetPool92 = packetPool;
                 break;
-            case ProtocolInfo.v1_0_0: // v1.0.0 through v1.0.3 share protocol 100
+            case ProtocolInfo.v1_0_0: // v1.0.0 through v1.0.2 share protocol 100
                 this.packetPool100 = packetPool;
                 break;
             case ProtocolInfo.v1_0_4:

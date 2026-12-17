@@ -2,9 +2,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <name>Nukkit-Retro</name>
-    <groupId>cn.nukkit</groupId>
-    <artifactId>nukkit-retro</artifactId>
+    <name>Sunday-Retro</name>
+    <groupId>top.solarland</groupId>
+    <artifactId>sunday-retro</artifactId>
     <version>SNAPSHOT</version>
 
     <properties>
@@ -58,9 +58,33 @@
             <id>okaeri-releases</id>
             <url>https://repo.okaeri.cloud/releases</url>
         </repository>
+        <repository>
+            <id>daporkchop</id>
+            <url>https://maven.daporkchop.net/</url>
+        </repository>
     </repositories>
 
     <dependencies>
+        <dependency>
+            <groupId>net.daporkchop.lib</groupId>
+            <artifactId>full</artifactId>
+            <version>0.5.6-SNAPSHOT</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>io.netty</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+                <exclusion>
+                    <groupId>com.google.code.gson</groupId>
+                    <artifactId>gson</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+        <dependency>
+            <groupId>it.unimi.dsi</groupId>
+            <artifactId>fastutil</artifactId>
+            <version>8.5.12</version>
+        </dependency>
         <dependency>
             <!-- Must stay on 1.x: jline 2.14.6 (AnsiWindowsTerminal) links against
                  AnsiConsole.wrapOutputStream(OutputStream), which jansi 2.x removed.
@@ -72,17 +96,23 @@
         <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
-            <version>21.0</version>
+            <version>33.8.0-jre</version>
         </dependency>
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
-            <version>2.13.2</version>
+            <version>2.15.0</version>
+            <exclusions>
+                <exclusion>
+                    <groupId>com.google.errorprone</groupId>
+                    <artifactId>error_prone_annotations</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
         <dependency>
             <groupId>org.yaml</groupId>
             <artifactId>snakeyaml</artifactId>
-            <version>1.16</version>
+            <version>2.7</version>
         </dependency>
         <dependency>
             <groupId>jline</groupId>
@@ -108,14 +138,14 @@
             <version>1.0.0.CR3-SNAPSHOT</version>
         </dependency>
         <dependency>
-            <groupId>com.github.dblock</groupId>
+            <groupId>com.github.oshi</groupId>
             <artifactId>oshi-core</artifactId>
-            <version>3.4.0</version>
+            <version>7.8.2</version>
         </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-nop</artifactId>
-            <version>1.7.25</version>
+            <version>2.0.20</version>
             <exclusions>
                 <exclusion>
                     <groupId>org.slf4j</groupId>

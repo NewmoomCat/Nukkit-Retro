@@ -31,10 +31,7 @@ import cn.nukkit.level.format.LevelProviderManager;
 import cn.nukkit.level.format.anvil.Anvil;
 import cn.nukkit.level.format.leveldb.LevelDB;
 import cn.nukkit.level.format.mcregion.McRegion;
-import cn.nukkit.level.generator.Flat;
-import cn.nukkit.level.generator.Generator;
-import cn.nukkit.level.generator.Nether;
-import cn.nukkit.level.generator.Normal;
+import cn.nukkit.level.generator.*;
 import cn.nukkit.level.generator.biome.Biome;
 import cn.nukkit.math.NukkitMath;
 import cn.nukkit.metadata.EntityMetadataStore;
@@ -262,6 +259,7 @@ public class Server {
         }
 
         this.console.start();
+        this.about();
 
         this.logger.info("Loading " + TextFormat.GREEN + "nukkit.yml" + TextFormat.WHITE + "...");
         this.config = new Config(this.dataPath + "nukkit.yml", Config.YAML);
@@ -411,6 +409,8 @@ public class Server {
         Generator.addGenerator(Normal.class, "normal", Generator.TYPE_INFINITE);
         Generator.addGenerator(Normal.class, "default", Generator.TYPE_INFINITE);
         Generator.addGenerator(Nether.class, "nether", Generator.TYPE_NETHER);
+        Generator.addGenerator(End.class, "end", Generator.TYPE_THE_END);
+        Generator.addGenerator(VoidGenerator.class, "void", Generator.TYPE_VOID);
         //todo: add old generator and hell generator
 
         for (String name : ((Map<String, Object>) this.getConfig("worlds", new HashMap<>())).keySet()) {
@@ -1139,8 +1139,23 @@ public class Server {
         return this.queryRegenerateEvent;
     }
 
+    public void about() {
+        this.getLogger().info("loading sunday server...");
+        this.getLogger().info("");
+        this.getLogger().info(" #####  #   #  #   #  ####   ###   #   #");
+        this.getLogger().info(" #      #   #  ##  #  #   # #   #   # #");
+        this.getLogger().info(" #####  #   #  # # #  #   # #####    #");
+        this.getLogger().info("     #  #   #  #  ##  #   # #   #    #");
+        this.getLogger().info(" #####  #####  #   #  ####  #   #    #");
+        this.getLogger().info("");
+        this.getLogger().info(" Version: " + getNukkitVersion() + " (codename \"" + getCodename() + "\")");
+        this.getLogger().info(" Client Version: " + getVersion());
+        this.getLogger().info(" Organization: https://github.com/ONukkitS/");
+        this.getLogger().info("");
+    }
+
     public String getName() {
-        return "Nukkit";
+        return Nukkit.NUKKIT;
     }
 
     public boolean isRunning() {
